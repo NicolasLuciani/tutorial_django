@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contato</title>
+  {% load static %}
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+  <h1 class="a">Formulario de Contato</h1>
+
+  <form class="c" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p class="Voltar"><a href="/">Voltar</a></p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lista de Contatos</title>
+  {% load static %}
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+  <h1 class="a">Contatos cadastrados</h1>
+
+  {% if contatos %}
+    <ul class="d">
+      {% for contato in contatos %}
+        <li>
+          <strong>{{ contato.nome }}</strong> - {{ contato.email }}<br />
+          {{ contato.mensagem }}<br />
+          {% if contato.imagem %}
+            <img src="{{ contato.imagem.url }}" alt="Imagem de {{ contato.nome }}" width="180" />
+            <br />
+          {% endif %}
+          <small>{{ contato.criado_em }}</small>
+          <br>
+          <br>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="n">Nenhum contato cadastrado ainda.</p>
+  {% endif %}
+
+  <p class="Voltar"><a href="/">Voltar</a></p>
+</body>
+</html>
